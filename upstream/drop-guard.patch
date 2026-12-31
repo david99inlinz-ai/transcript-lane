@@ -1,0 +1,13 @@
+--- a/web/index.html
++++ b/web/index.html
+@@ -815,8 +815,8 @@
+ };
+ 
+ async function transcribeFile(f) {
+-  if (!ready) return;
+-  if (recording) stopMic();
++  // File drops bypass the disabled file picker. Do not replace an active job.
++  if (!ready || $("file").disabled || recording) return;
+   fileMode = true; clearText(); $("save").hidden = true;
+   const pl = $("player"); pl.src = URL.createObjectURL(f); pl.style.display = "block"; pl.dataset.p = "0";
+   paraSrc[0] = pl.src;

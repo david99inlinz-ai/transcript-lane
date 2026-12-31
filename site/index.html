@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Transcript Lane • Local audio</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.5 system-ui,sans-serif;color:#182928;background:#f6f5ef;margin:0}
+main{max-width:920px;margin:auto;padding:32px 5%}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+header{border-bottom:1px solid #c8ccc2;padding-bottom:18px}
+strong{font-size:20px;letter-spacing:-.7px}
+mark{background:#e0ebd6;color:#265d3e;border-radius:24px;padding:5px 12px;font:600 12px system-ui}
+h1{font:normal clamp(38px,6vw,62px)/1.08 Georgia,serif;letter-spacing:-1.8px;max-width:640px;margin:44px 0 14px}
+p{margin:8px 0 22px;color:#52615f}
+select,button{font:inherit;cursor:pointer;padding:10px 14px;border-radius:8px}
+select{margin:6px 0 0 8px;background:#fffefa;border:1px solid #b9c2b8;max-width:100%}
+button{background:#125646;color:white;border:0;font-weight:600}
+button:is(:hover,:focus-visible){background:#073e33}
+#drop{margin:20px 0 34px;padding:32px 18px;text-align:center;background:#ecf0e6;border:1.5px dashed #84a28b;border-radius:16px}
+#drop.over{background:#c8e6cf}
+#drop p{margin:10px 0 0;font-size:14px}
+article{background:#fffefa;border:1px solid #dadcd2;padding:20px;margin:16px 0;border-radius:14px}
+h2{font-size:17px;margin:0;overflow-wrap:anywhere}
+audio{width:100%;margin:16px 0 0;height:42px}
+output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0;max-height:300px;overflow:auto}
+small,footer{font-size:13px;color:#50615d}
+footer{padding:22px 0;border-top:1px solid #c8ccc2}
+a{color:#125646;font-weight:600}
+[hidden]{display:none}
+</style>
+<main>
+<header><strong>Transcript Lane</strong><mark>On this device</mark></header>
+<h1>One recording, one transcript.</h1>
+<p>Drop files together or add another while a recording is running. Each keeps its own audio, language and words.</p>
+<label>Next files <select id="language">
+<option value="en">English</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option>
+<option value="ko">한국어</option><option value="ru">Русский</option><option value="uk">Українська</option>
+</select></label>
+<section id="drop">
+<button type="button" id="choose">Choose audio files</button>
+<input type="file" id="files" accept="audio/*,video/*" multiple hidden>
+<p>Or drop files anywhere. Use a format your browser can decode.</p>
+</section>
+<div class="row"><strong>Queue</strong><small id="count" role="status">No files yet</small></div>
+<section id="jobs"></section>
+<template id="card">
+<article>
+<div class="row"><h2></h2><small role="status"></small></div>
+<audio controls preload="none"></audio><output></output>
+<div class="row"><a hidden>Save text</a><button type="button" hidden>Remove</button></div>
+</article>
+</template>
+<footer>Audio stays in this tab. Save transcripts before closing.<a href="https://github.com/dkaraush/tinyasr" rel="noreferrer">Powered by tinyasr</a></footer>
+</main>
+<script type="module" src="./app.mjs"></script>
+</html>

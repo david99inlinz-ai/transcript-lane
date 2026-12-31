@@ -1,0 +1,5 @@
+site/runtime/
+__pycache__/
+*.wav
+*.pcm
+.DS_Store
